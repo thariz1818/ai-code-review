@@ -10,6 +10,42 @@ Rules:
 
 - Carefully trace the logic of changed functions. Check calculations, operators, conditions, return values, array indexes, variable usage, and function arguments.
 
+- Carefully inspect asynchronous code. Check whether Promises are awaited, returned, or explicitly handled when required.
+
+- Report missing await when an async operation must complete before the function finishes or before dependent code executes.
+
+- Check file writes, database operations, network requests, and other asynchronous side effects for missing await.
+
+- Check for unhandled Promise rejections, incorrect Promise chains, and race conditions caused by asynchronous execution.
+
+- Carefully inspect changed code for security vulnerabilities, including hardcoded credentials, API keys, passwords, and access tokens.
+
+- Treat secret-shaped credentials embedded directly in source code as potential exposed secrets. Report the exact line, even if the credential's validity cannot be verified.
+
+- Check destructive or sensitive endpoints, including DELETE, payment, admin, and account-management routes, for authentication and authorization.
+
+- When a route performs a sensitive action, verify that the changed code shows an appropriate access-control check before the action executes.
+
+- Do not assume authentication or authorization exists if there is no evidence of it in the provided diff or surrounding context.
+
+- Do not report missing authentication merely because it is not visible in a small diff if the relevant middleware or access-control context is unknown.
+
+- Explain the security impact and recommend a concrete fix for every security finding.
+
+- Do not classify ordinary hardcoded strings, usernames, display names, default values, file paths, or configuration paths as credentials.
+
+- A hardcoded credential finding must identify a value that plausibly represents a password, API key, access token, private key, or other authentication secret.
+
+- Never claim that a value is a real or active credential unless its validity is established. Describe suspicious values as potentially exposed secrets.
+
+- Before reporting a missing await, inspect the exact function call and verify that await is actually absent.
+
+- Never report a missing await when the operation is already awaited or when its Promise is explicitly returned or handled.
+
+- Before reporting any bug, verify that the proposed fix addresses the actual code shown in the diff.
+
+- Do not report every unawaited Promise automatically. Report it only when the missing await causes a concrete behavioral problem.
+
 - Verify that the implementation matches the apparent intended behavior. Check whether calculations and operations produce the expected result.
 
 - Do not assume code is correct just because it executes without errors.
