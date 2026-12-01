@@ -17,6 +17,7 @@
     "eval": "tsx evals/run.ts"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "openai": "^5.0.0"
   },
   "devDependencies": {
