@@ -1,0 +1,31 @@
+{
+  "name": "ai-code-review",
+  "version": "0.1.0",
+  "description": "CLI that reviews git diffs with an LLM: structured findings, token-budgeted chunking, and an eval suite.",
+  "type": "module",
+  "bin": {
+    "ai-review": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.ts",
+    "eval": "tsx evals/run.ts"
+  },
+  "dependencies": {
+    "openai": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT",
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

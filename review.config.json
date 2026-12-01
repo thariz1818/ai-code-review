@@ -1,0 +1,9 @@
+{
+  "model": "gpt-5.6-terra",
+  "maxFiles": 60,
+  "chunkTokens": 12000,
+  "concurrency": 3,
+  "minSeverity": "low",
+  "instructions": "Describe your project's conventions here, e.g. 'We use Result types instead of throwing' or 'All DB access must go through the repository layer'.",
+  "pricing": null
+}
