@@ -91,7 +91,7 @@ For large reviews, multiple chunks can be processed independently. Their summari
 Clone the repository and install dependencies:
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/thariz1818/ai-code-review.git
 cd ai-code-review
 
 npm install
