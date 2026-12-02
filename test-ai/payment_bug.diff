@@ -1,0 +1,16 @@
+diff --git a/test-ai/payment_bug.js b/test-ai/payment_bug.js
+new file mode 100644
+index 0000000..e52e8f1
+--- /dev/null
++++ b/test-ai/payment_bug.js
+@@ -0,0 +1,10 @@
++async function processPayment(paymentId, amount) {
++    await paymentGateway.charge(paymentId, amount);
++
++    db.payments.update(paymentId, {
++        status: "completed",
++        amount: amount
++    });
++
++    return { success: true };
++}

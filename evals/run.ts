@@ -17,12 +17,13 @@ import {parseArgs} from 'node:util'
 import {loadConfig} from '../src/config.js'
 import {OpenAiClient} from '../src/llm.js'
 import {reviewDiff, type ReviewReport} from '../src/review.js'
-import {score, type Expected} from './score.js'
+import {score, type Expected, type Forbidden} from './score.js'
 
 interface Case {
   id: string
   diff: string
   expected: Expected[]
+  forbidden?: Forbidden[]
 }
 
 async function main() {
@@ -60,7 +61,7 @@ async function main() {
   for (const c of cases) {
     const diffText = readFileSync(join(here, c.diff), 'utf8')
     const report: ReviewReport = await reviewDiff({diffText}, {client, config})
-    const s = score(report.findings, c.expected)
+    const s = score(report.findings, c.expected, c.forbidden ?? [])
     exp += s.expected
     found += s.found
     fnd += s.findings
@@ -68,10 +69,11 @@ async function main() {
     if (c.expected.length === 0) cleanFp += s.findings
     inTok += report.usage.inputTokens
     outTok += report.usage.outputTokens
-    const status = s.missed.length === 0 && (c.expected.length > 0 || s.findings === 0) ? 'PASS' : 'FAIL'
+    const status = s.missed.length === 0 && s.forbidden.length === 0 && (c.expected.length > 0 || s.findings === 0) ? 'PASS' : 'FAIL'
     console.log(`${status}  ${c.id.padEnd(20)} found ${s.found}/${s.expected}, ${s.findings} finding(s), ${s.extra.length} extra`)
     for (const m of s.missed) console.log(`        missed: ${m.path}:${m.start}-${m.end} ${m.note ?? ''}`)
     for (const x of s.extra) console.log(`        extra:  ${x.path}:${x.line} [${x.severity}] ${x.title}`)
+    for (const x of s.forbidden) console.log(`        forbidden: ${x.path}:${x.line} [${x.severity}] ${x.title}`)
     rows.push({id: c.id, ...s, findingsDetail: report.findings})
   }
 

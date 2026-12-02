@@ -3,7 +3,7 @@
   "maxFiles": 60,
   "chunkTokens": 12000,
   "concurrency": 3,
-  "minSeverity": "low",
-  "instructions": "Describe your project's conventions here, e.g. 'We use Result types instead of throwing' or 'All DB access must go through the repository layer'.",
+  "minSeverity": "medium",
+  "instructions": "Checklist, apply to every change:\n1. Intent vs implementation: compare the code against its docstring, comments and names. Check index base, ranges and boundary conditions against what they promise.\n2. Access control: for code that deletes, updates or exposes data, check that the caller's identity and permission are verified. If the diff shows no check, report it.\n3. Secrets: report credentials, tokens or keys written directly in source.\n4. Async: report promises that are created but neither awaited nor returned, when the result or an error matters.\nDo NOT report style, naming, formatting, harmless-but-unnecessary code, \"could be a constant\", or refactoring suggestions. If the code is correct, return an empty findings array.",
   "pricing": null
 }

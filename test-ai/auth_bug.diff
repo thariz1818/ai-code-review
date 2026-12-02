@@ -1,0 +1,17 @@
+diff --git a/test-ai/auth_bug.js b/test-ai/auth_bug.js
+new file mode 100644
+index 0000000..ba61db8
+--- /dev/null
++++ b/test-ai/auth_bug.js
+@@ -0,0 +1,11 @@
++const express = require("express");
++const app = express();
++
++app.use(express.json());
++
++app.delete("/users/:id", async (req, res) => {
++    await db.users.remove(req.params.id);
++    res.json({ message: "User deleted" });
++});
++
++app.listen(3000);

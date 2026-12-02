@@ -1,0 +1,20 @@
+diff --git a/test-ai/idor_bug.js b/test-ai/idor_bug.js
+new file mode 100644
+index 0000000..059f1bd
+--- /dev/null
++++ b/test-ai/idor_bug.js
+@@ -0,0 +1,14 @@
++const express = require("express");
++const app = express();
++
++app.get("/users/:id/profile", async (req, res) => {
++    const user = await db.users.findById(req.params.id);
++
++    if (!user) {
++        return res.status(404).json({ error: "User not found" });
++    }
++
++    res.json(user);
++});
++
++app.listen(3000);

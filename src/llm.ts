@@ -41,6 +41,8 @@ export class OpenAiClient implements LlmClient {
     for (let attempt = 0; attempt < 2; attempt++) {
       const res = await this.client.chat.completions.create({
         model: this.model,
+        // Reproducible evals for local models. Skipped for hosted OpenAI models, which may reject these.
+        ...(process.env.OPENAI_BASE_URL ? {temperature: 0, seed: 42} : {}),
         messages: [
           {role: 'system', content: req.system},
           {role: 'user', content: req.user}

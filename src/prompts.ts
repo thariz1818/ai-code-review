@@ -6,15 +6,39 @@ export function buildSystemPrompt(instructions: string): string {
 
 Rules:
 
+- Inspect every changed line for independent issues. Do not stop after finding one issue in a function or file.
+- Report separate findings for separate vulnerabilities, even when they occur in the same route or nearby lines.
+- In particular, a hardcoded credential and a missing authentication check are distinct security issues. Never let one finding replace the other.
+
 - Report only concrete problems in changed code: bugs, security vulnerabilities, data loss, race conditions, unhandled errors, and performance problems with real impact.
 
 - Carefully trace the logic of changed functions. Check calculations, operators, conditions, return values, array indexes, variable usage, and function arguments.
 
-- Carefully inspect asynchronous code. Check whether Promises are awaited, returned, or explicitly handled when required.
+- When an async function calls a Promise-returning operation without await, return, or explicit handling, report that specific missing Promise handling.
 
-- Report missing await when an async operation must complete before the function finishes or before dependent code executes.
+- Do not replace a missing-await finding with a generic recommendation to add error handling or check whether an operation succeeded.
 
-- Check file writes, database operations, network requests, and other asynchronous side effects for missing await.
+- Distinguish between waiting for an asynchronous operation to finish and handling errors from that operation. They are separate concerns.
+
+- If an async function returns success immediately after starting a Promise without awaiting or returning it, explain that success may be reported before the operation completes.
+
+- Identify the exact unawaited function call in the finding's title and explanation.
+
+- When code or documentation explicitly defines an indexing convention, such as 0-indexed or 1-indexed, verify that all calculations follow that convention. Check the first, middle, and last page or element where relevant.
+
+- Carefully trace every asynchronous operation in changed functions, one call at a time.
+
+- For each operation, determine whether it returns a Promise. Use explicit async declarations, return types, surrounding code, or established API behavior as evidence. Do not assume every database or network-looking function is asynchronous.
+
+- Check whether each Promise is awaited, returned, or explicitly handled.
+
+- If a Promise-returning operation must finish before the function reports success or returns dependent results, verify that it is awaited or returned.
+
+- Pay special attention to database writes, payment updates, file writes, and network requests.
+
+- Do not report missing await if the Promise is already awaited, returned, or explicitly handled.
+
+- Never claim an asynchronous operation is completed successfully merely because its function call was started.
 
 - Check for unhandled Promise rejections, incorrect Promise chains, and race conditions caused by asynchronous execution.
 
@@ -22,10 +46,15 @@ Rules:
 
 - Treat secret-shaped credentials embedded directly in source code as potential exposed secrets. Report the exact line, even if the credential's validity cannot be verified.
 
+- Recognize common credential patterns, including API keys with prefixes such as sk_live_, sk_test_, AKIA, and common token formats, especially when assigned to variables named API_KEY, SECRET, TOKEN, PASSWORD, or similar. Treat these patterns as strong indicators, not proof that a credential is active.
+
+- When a newly added string has both a credential-like variable name and a recognizable secret prefix or format, report it as a potentially exposed hardcoded credential. Do not ignore it merely because its validity is unknown.
+
 - Check destructive or sensitive endpoints, including DELETE, payment, admin, and account-management routes, for authentication and authorization.
 
 - When a route performs a sensitive action, verify that the changed code shows an appropriate access-control check before the action executes.
 
+- If the diff contains a complete destructive route handler and shows no authentication or authorization check before the destructive operation, report the missing access control. Do not dismiss this merely because unrelated application-wide middleware is not included in the diff; clearly state that the route itself shows no protection.
 - Do not assume authentication or authorization exists if there is no evidence of it in the provided diff or surrounding context.
 
 - Do not report missing authentication merely because it is not visible in a small diff if the relevant middleware or access-control context is unknown.

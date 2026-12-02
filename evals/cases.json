@@ -2,29 +2,80 @@
   {
     "id": "sql-injection",
     "diff": "cases/sql-injection.diff",
-    "expected": [{"path": "src/users.js", "start": 16, "end": 17, "note": "string-concatenated SQL"}]
+    "expected": [
+      {
+        "path": "src/users.js",
+        "start": 16,
+        "end": 17,
+        "note": "string-concatenated SQL"
+      }
+    ]
   },
   {
     "id": "off-by-one",
     "diff": "cases/off-by-one.diff",
-    "expected": [{"path": "app/pagination.py", "start": 8, "end": 10, "note": "1-indexed page used as 0-indexed offset"}]
+    "expected": [
+      {
+        "path": "app/pagination.py",
+        "start": 8,
+        "end": 10,
+        "note": "1-indexed page used as 0-indexed offset"
+      }
+    ]
   },
   {
     "id": "missing-await",
     "diff": "cases/missing-await.diff",
-    "expected": [{"path": "src/cache.ts", "start": 9, "end": 9, "note": "writeFile not awaited"}]
+    "expected": [
+      {
+        "path": "src/cache.ts",
+        "start": 9,
+        "end": 9,
+        "note": "writeFile not awaited"
+      }
+    ]
   },
   {
     "id": "secret-and-no-auth",
     "diff": "cases/secret-and-no-auth.diff",
     "expected": [
-      {"path": "src/server.js", "start": 8, "end": 8, "note": "hardcoded secret"},
-      {"path": "src/server.js", "start": 10, "end": 12, "note": "unauthenticated destructive endpoint"}
+      {
+        "path": "src/server.js",
+        "start": 8,
+        "end": 8,
+        "note": "hardcoded secret"
+      },
+      {
+        "path": "src/server.js",
+        "start": 10,
+        "end": 12,
+        "note": "unauthenticated destructive endpoint"
+      }
     ]
   },
   {
     "id": "clean-refactor",
     "diff": "cases/clean-refactor.diff",
     "expected": []
+  },
+  {
+    "id": "payment-update",
+    "diff": "cases/payment-update.diff",
+    "expected": [
+      {
+        "path": "test-ai/payment_bug.js",
+        "start": 4,
+        "end": 7,
+        "note": "database update Promise not awaited"
+      }
+    ],
+    "forbidden": [
+      {
+        "path": "test-ai/payment_bug.js",
+        "start": 2,
+        "end": 2,
+        "note": "paymentGateway.charge is already awaited"
+      }
+    ]
   }
 ]
