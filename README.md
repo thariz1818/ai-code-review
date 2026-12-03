@@ -6,6 +6,14 @@ It produces **structured, line-anchored findings** with severity levels, explana
 
 Built with TypeScript, Node.js, the OpenAI SDK, and Ollama-compatible local models.
 
+## 🌐 Live Project Website
+
+Explore the interactive project showcase:
+
+**[View AI Code Review CLI Website](https://thariz-ai-code-review.netlify.app/)**
+
+Explore the interactive Git diff playground, finding validation demonstration, project architecture and real CLI execution.
+
 ## Features
 
 - **AI-powered code reviews:** Detects potential bugs, security issues, and incorrect asynchronous operations.
